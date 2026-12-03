@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peter Tolentino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f4f6f3; --ink:#18241c; --muted:#56635a; --line:#cfd8d0;
+  --green:#1f5c36; --gold:#a87a00; --chip:#e3eae4;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101a14;--ink:#e8eee9;--muted:#9fb0a4;--line:#2a3a2f;--green:#6fcf92;--gold:#e5b93c;--chip:#1b2a21}
+}
+:root[data-theme="dark"]{--bg:#101a14;--ink:#e8eee9;--muted:#9fb0a4;--line:#2a3a2f;--green:#6fcf92;--gold:#e5b93c;--chip:#1b2a21}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:18px/1.6 var(--body)}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:56px 24px 72px;display:grid;grid-template-columns:300px 1fr;gap:64px}
+aside{position:sticky;top:40px;align-self:start}
+h1{font:700 clamp(40px,6vw,56px)/1.02 var(--head);margin:0 0 16px;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:0 0 24px}
+nav ul{list-style:none;margin:0 0 28px;padding:0;font-family:var(--head);font-weight:500}
+nav li{margin:6px 0}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--green);text-decoration:underline}
+.contact{font-size:16px;margin:0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none}
+.contact li{margin:4px 0}
+section{margin:0 0 48px}
+h2{font:700 26px/1.2 var(--head);margin:0 0 20px;padding-bottom:8px;border-bottom:3px solid var(--gold);display:inline-block}
+.item{margin:0 0 28px}
+.item h3{font:500 20px/1.3 var(--head);margin:0}
+.meta{color:var(--muted);font-size:15px;margin:2px 0 8px}
+.item ul{margin:8px 0 0;padding-left:20px}
+.item li{margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+.chips li{background:var(--chip);border-radius:4px;padding:2px 10px;font:500 14px/1.6 var(--head);margin:0}
+dl{margin:0}
+dt{font:500 17px var(--head);margin-top:14px}
+dd{margin:2px 0 0}
+@media (max-width:760px){
+  .wrap{grid-template-columns:1fr;gap:32px;padding-top:32px}
+  aside{position:static}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <h1>Peter Tolentino</h1>
+    <p class="tag">Computing science student at the University of Alberta. I build Android apps and small machine learning tools.</p>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#awards">Awards</a></li>
+      </ul>
+    </nav>
+    <ul class="contact">
+      <li>Edmonton, Alberta</li>
+      <li><a href="mailto:petolent@ualberta.ca">petolent@ualberta.ca</a></li>
+      <li><a href="https://github.com/petertolentino" rel="noopener">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/peter-tolentino" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="item">
+        <h3>DasCamp</h3>
+        <p class="meta">Android app, team project for CMPUT 301, Fall 2026</p>
+        <p>A campsite discovery app with lottery-based reservations and separate experiences for entrants, owners, and admins.</p>
+        <ul>
+          <li>Layered architecture of controllers and a repository, with real-time Firestore listeners, keeping business logic out of the UI.</li>
+          <li>Lottery draws, waitlists, and booking validation, with draws automated by scheduled WorkManager jobs.</li>
+          <li>Owner applications with admin approval, audit logs, notification opt-out, and downloadable CSV confirmations.</li>
+        </ul>
+        <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Firebase</li><li>WorkManager</li></ul>
+      </article>
+      <article class="item">
+        <h3>Cupid’s Therapist</h3>
+        <p class="meta">Web app, UAIS Silicon Valley Hackathon, Feb. 2026</p>
+        <p>Flags harmful dating-app conversations from pasted text or uploaded screenshots.</p>
+        <ul>
+          <li>Scores text with a pre-trained toxicity model (toxic-bert) and extracts it from images using Tesseract OCR.</li>
+          <li>A regex-based detector covers six relationship red-flag categories and combines with the model score into one risk assessment.</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>Streamlit</li><li>PyTorch</li><li>Tesseract OCR</li></ul>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt><dd>Python, Kotlin, C, SQL, RISC-V Assembly</dd>
+        <dt>Frameworks and libraries</dt><dd>Jetpack Compose, Android SDK, Streamlit, PyTorch, Hugging Face Transformers, Pillow, pytesseract</dd>
+        <dt>Tools</dt><dd>Git and GitHub, Android Studio, Firebase (Firestore), WorkManager</dd>
+        <dt>Spoken languages</dt><dd>English (native), French (DELF B2)</dd>
+      </dl>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <article class="item">
+        <h3>University of Alberta</h3>
+        <p class="meta">BSc Computing Science, Software Specialization, Sept. 2024 to present</p>
+        <ul>
+          <li>Coursework: Algorithms, Data Structures and Complexity Analysis, Databases (SQL), Computer Organization (RISC-V Assembly), Calculus, Linear Algebra.</li>
+          <li>Hackathons: hackED 2025, hackED 2026, UAIS Silicon Valley Hackathon 2026.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="item">
+        <h3>Labourer, Asphalt Pro</h3>
+        <p class="meta">Grande Prairie, AB, May to Aug. 2025</p>
+        <ul>
+          <li>Performed asphalt repairs as part of a crew, operating power tools safely over shifts of 8+ hours.</li>
+          <li>Coordinated with teammates to finish jobs on schedule while following site safety practices.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <h3>Assistant Coach, Champion Gym</h3>
+        <p class="meta">Grande Prairie, AB, July 2022 to Aug. 2024</p>
+        <ul>
+          <li>Taught boxing and kickboxing to children of varying ages and skill levels, adapting instruction to each student.</li>
+          <li>Gave individual feedback and ran supervised sparring so students could apply techniques in real time.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <h3>Barista, Whiskers Cat Cafe</h3>
+        <p class="meta">Grande Prairie, AB, May 2023 to June 2024</p>
+        <ul>
+          <li>Prepared customer orders accurately in a fast-paced setting while following animal health and safety protocols.</li>
+          <li>Processed payments and completed documentation for cat adoptions.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="awards">
+      <h2>Awards</h2>
+      <ul>
+        <li>Alexander Rutherford Scholarship (Highest Level)</li>
+        <li>DELF B2 French Certification</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>
